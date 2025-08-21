@@ -11,9 +11,9 @@ class UserRepository
         return User::get();
     }
 
-    public function findById(int $id): User
+    public function findById(int $id): ?User
     {
-        return User::findOrFail($id);
+        return User::find($id);
     }
 
     public function create(array $data): User
@@ -29,6 +29,6 @@ class UserRepository
 
     public function delete(User $user): bool
     {
-        return $user->delete();
+        return (bool) $user->delete();
     }
 }

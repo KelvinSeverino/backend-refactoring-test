@@ -15,7 +15,7 @@ class UserUpdateRequest extends FormRequest
     {
         return [
             'name' => 'sometimes|string|max:255',
-            'email' => 'sometimes|email|unique:users,email,' . $this->user->id,
+            'email' => 'sometimes|email|unique:users,email,' . $this->route('user'),
             'password' => 'sometimes|string|min:6',
         ];
     }

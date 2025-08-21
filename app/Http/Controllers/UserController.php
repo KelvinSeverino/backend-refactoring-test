@@ -54,7 +54,7 @@ class UserController extends Controller
     public function index()
     {
         $users = $this->service->getUsers();
-        
+
         return UserResource::collection($users);
     }
 
@@ -96,7 +96,9 @@ class UserController extends Controller
     public function show($id)
     {
         $user = $this->service->findUser($id);
-
+        if (!$user) {
+            return response()->json(['message' => 'User not found'], 404);
+        }
         return new UserResource($user);
     }
 
@@ -226,9 +228,10 @@ class UserController extends Controller
     public function destroy($id)
     {
         $user = $this->service->findUser($id);
-
+        if (!$user) {
+            return response()->json(['message' => 'User not found'], 404);
+        }
         $this->service->deleteUser($user);
-
         return response()->json(['message' => 'User deleted successfully']);
     }
 }

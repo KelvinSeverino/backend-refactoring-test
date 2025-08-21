@@ -2,16 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\UserService;
+use App\Http\Requests\UserStoreRequest;
+use App\Http\Requests\UserUpdateRequest;
+use App\Http\Resources\UserResource;
 use App\Models\User;
-use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
-    private User $user;
+    protected UserService $service;
 
-    function __construct(User $user)
+    public function __construct(UserService $service)
     {
-        $this->user = $user;
+        $this->service = $service;
     }
 
     /**
@@ -48,9 +51,11 @@ class UserController extends Controller
      *      )
      * )
      */
-    public function index(Request $request)
+    public function index()
     {
-        return $this->user->get();
+        $users = $this->service->getUsers();
+        
+        return UserResource::collection($users);
     }
 
     /**
@@ -88,9 +93,11 @@ class UserController extends Controller
      *      )
      * )
      */
-    public function show(User $user)
+    public function show($id)
     {
-        return $user;
+        $user = $this->service->findUser($id);
+
+        return new UserResource($user);
     }
 
     /**
@@ -126,15 +133,11 @@ class UserController extends Controller
      *      )
      * )
      */
-    public function store(Request $request)
+    public function store(UserStoreRequest $request)
     {
-        $data = $request->only([
-            'name',
-            'email',
-            'password',
-        ]);
+        $user = $this->service->createUser($request->validated());
 
-        return $this->user->create($data);
+        return new UserResource($user);
     }
 
     /**
@@ -176,17 +179,13 @@ class UserController extends Controller
      *      )
      * )
      */
-    public function update(Request $request, User $user)
+    public function update(UserUpdateRequest $request, $id)
     {
-        $data = $request->only([
-            'name',
-            'email',
-            'password',
-        ]);
+        $user = $this->service->findUser($id);
 
-        $user->update($data);
+        $user = $this->service->updateUser($user, $request->validated());
 
-        return $user;
+        return new UserResource($user);
     }
 
     /**
@@ -224,11 +223,13 @@ class UserController extends Controller
      *      )
      * )
      */
-    public function destroy(User $user)
+    public function destroy($id)
     {
-        $user->delete();
+        $user = $this->service->findUser($id);
 
-        return $user;
+        $this->service->deleteUser($user);
+
+        return response()->json(['message' => 'User deleted successfully']);
     }
 }
 

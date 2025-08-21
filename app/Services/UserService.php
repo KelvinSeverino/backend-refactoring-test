@@ -16,7 +16,7 @@ class UserService
         return $this->repository->getAll();
     }
 
-    public function findUser(int $id)
+    public function findUser(int $id): ?User
     {
         return $this->repository->findById($id);
     }
@@ -33,8 +33,9 @@ class UserService
         return $user;
     }
 
-    public function deleteUser(User $user): void
+    public function deleteUser(User $user): bool
     {
-        $this->repository->delete($user);
+        $result = $this->repository->delete($user);
+        return $result === true;
     }
 }

@@ -290,7 +290,7 @@
                 "type": "oauth2",
                 "description": "Laravel passport oauth2 security.",
                 "in": "header",
-                "scheme": "https",
+                "scheme": "bearer",
                 "flows": {
                     "password": {
                         "authorizationUrl": "http://localhost:8080/oauth/authorize",

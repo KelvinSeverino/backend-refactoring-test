@@ -26,8 +26,8 @@ api-build:
 	USER_ID=$(shell id -u) GROUP_ID=$(shell id -g) docker-compose build --no-cache
 
 api-db:
-	docker-compose exec -it api php /var/www/html/artisan migrate:fresh
-	docker-compose exec -it api php /var/www/html/artisan db:seed
+	docker-compose exec -T api bash -c "until mysqladmin ping -hmysql --silent; do sleep 1; done; php /var/www/html/artisan migrate:fresh"
+	docker-compose exec -T api php /var/www/html/artisan db:seed
 
 api-key:
 	docker-compose exec -it api php /var/www/html/artisan key:generate

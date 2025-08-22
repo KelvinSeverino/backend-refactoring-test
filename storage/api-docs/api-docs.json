@@ -83,6 +83,9 @@
                     },
                     "403": {
                         "description": "Forbidden"
+                    },
+                    "422": {
+                        "description": "Validation Error"
                     }
                 },
                 "security": [
@@ -173,6 +176,9 @@
                     },
                     "403": {
                         "description": "Forbidden"
+                    },
+                    "422": {
+                        "description": "Validation Error"
                     }
                 },
                 "security": [
@@ -212,6 +218,9 @@
                     },
                     "403": {
                         "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "User not found"
                     }
                 },
                 "security": [
@@ -293,13 +302,16 @@
                 "scheme": "bearer",
                 "flows": {
                     "password": {
-                        "authorizationUrl": "http://localhost:8080/oauth/authorize",
                         "tokenUrl": "http://localhost:8080/oauth/token",
-                        "refreshUrl": "http://localhost:8080/token/refresh",
                         "scopes": []
                     }
                 }
             }
         }
-    }
+    },
+    "security": [
+        {
+            "passport": []
+        }
+    ]
 }
